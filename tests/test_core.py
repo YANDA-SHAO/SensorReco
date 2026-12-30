@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import numpy as np
 import torch
 
@@ -35,8 +38,17 @@ def test_paper_protocol_constants():
     assert PAPER_SELECTED_STORY7_BALANCED.tag.startswith("hp07_")
     assert PAPER_SELECTED_STORY7_BALANCED.gate_learning_rate == 5e-4
     assert PAPER_STORY7_PROTOCOL.hidden_dims == (512, 256, 128)
-    assert PAPER_BASELINE_PROTOCOL.random_repetitions == 5
+    assert PAPER_BASELINE_PROTOCOL.random_repetitions == 20
+    assert PAPER_BASELINE_PROTOCOL.pfi_repetitions == 20
     assert PAPER_BASELINE_PROTOCOL.high_error_quantile == .80
+
+
+def test_paper_repetition_counts():
+    configs = Path(__file__).resolve().parents[1] / "configs"
+    paper = json.loads((configs / "paper_reproduction.json").read_text(encoding="utf-8"))
+    assert paper["retrain_repetitions"] == 5
+    assert paper["baselines"]["random_repetitions"] == PAPER_BASELINE_PROTOCOL.random_repetitions
+    assert paper["baselines"]["pfi_repetitions"] == PAPER_BASELINE_PROTOCOL.pfi_repetitions
 
 
 def test_data_and_sensitivity_contracts():

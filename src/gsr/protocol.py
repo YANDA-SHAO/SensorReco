@@ -35,9 +35,9 @@ PAPER_SELECTED_STORY7_BALANCED = PAPER_GSR_GRID[-2]
 
 @dataclass(frozen=True)
 class BaselineProtocol:
-    random_repetitions: int = 5
+    random_repetitions: int = 20
     random_seed_offset: int = 50_000
-    pfi_repetitions: int = 5
+    pfi_repetitions: int = 20
     high_error_quantile: float = .80
     mrmr_redundancy_weight: float = 1.0
 

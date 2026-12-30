@@ -15,9 +15,9 @@
     "confirmation_retrain_repetitions": 3
   },
   "baselines": {
-    "random_repetitions": 5,
+    "random_repetitions": 20,
     "random_seed_formula": "base_seed + 50000 + allocation_rep",
-    "pfi_repetitions": 5,
+    "pfi_repetitions": 20,
     "high_error_quantile": 0.80,
     "mrmr_redundancy_weight": 1.0,
     "qr_tuning": null,

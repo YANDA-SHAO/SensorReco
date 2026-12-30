@@ -2,7 +2,7 @@
   "data": "data/story7_balanced.npz",
   "output_dir": "outputs/reference_benchmark",
   "seed": 42,
-  "pfi_repeats": 5,
+  "pfi_repeats": 20,
   "budgets": [1, 5, 10, 20, 40, 65],
   "recommendation_threshold": 0.95,
   "gsr": {

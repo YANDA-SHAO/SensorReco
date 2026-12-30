@@ -3,12 +3,13 @@ from sklearn.base import clone
 from sklearn.metrics import mean_squared_error
 
 from gsr.evaluation import default_regressor, design_matrix
+from gsr.protocol import PAPER_BASELINE_PROTOCOL
 from gsr.story7 import fit_story7_mlp
 
 
 def permutation_ranking(x_train, y_train, x_val, y_val, *, context_train=None, context_val=None,
                         mode: str = "global", high_error_fraction: float = 0.20,
-                        repeats: int = 5, seed: int = 42, estimator=None) -> np.ndarray:
+                        repeats: int = PAPER_BASELINE_PROTOCOL.pfi_repetitions, seed: int = 42, estimator=None) -> np.ndarray:
     """Dense-model joint sensor-block permutation ranking."""
     if mode not in {"global", "high_error"}:
         raise ValueError("mode must be global or high_error")
@@ -39,7 +40,8 @@ def permutation_ranking(x_train, y_train, x_val, y_val, *, context_train=None, c
 def story7_permutation_ranking(x_train, y_train, x_checkpoint, y_checkpoint,
                                x_utility, y_utility, *, context_train=None,
                                context_checkpoint=None, context_utility=None, mode="global",
-                               high_error_quantile=.80, repeats=5, seed=42, device="cpu"):
+                               high_error_quantile=.80, repeats=PAPER_BASELINE_PROTOCOL.pfi_repetitions,
+                               seed=42, device="cpu"):
     """Paper PFI using one dense Story-7 MLP and complete-block permutations."""
     m = np.asarray(x_train).shape[1]
     full = list(range(m))
